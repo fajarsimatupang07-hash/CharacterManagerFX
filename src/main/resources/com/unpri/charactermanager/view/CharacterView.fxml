@@ -9,135 +9,60 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="500.0" prefWidth="850.0"
-            xmlns="http://javafx.com/javafx/21"
+<BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.unpri.charactermanager.view.CharacterController">
 
-    <!-- HEADER -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="12.0">
-            <padding>
-                <Insets top="16" right="16" bottom="12" left="16"/>
-            </padding>
-
-            <Label text="Character Manager v0.8"
-                   style="-fx-font-size: 22; -fx-font-weight: bold;"/>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+            <Label text="Character Manager v0.8" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
             <Label fx:id="countLabel" text="0 dari 0"/>
         </HBox>
     </top>
 
-    <!-- FORM INPUT -->
     <left>
-        <VBox prefWidth="260" spacing="8">
-            <padding>
-                <Insets top="12" right="16" bottom="12" left="16"/>
-            </padding>
-
-            <Label text="Tambah Karakter"
-                   style="-fx-font-size: 17; -fx-font-weight: bold;"/>
-
+        <VBox spacing="10" prefWidth="260">
+            <padding><Insets top="12" right="14" bottom="12" left="18"/></padding>
+            <Label text="Tambah Karakter" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
             <Label text="Nama:"/>
-
-            <TextField fx:id="nameField"
-                       promptText="Masukkan nama karakter"
-                       onAction="#handleSave"
-                       onKeyPressed="#handleNameKey"/>
-
-            <HBox alignment="CENTER_RIGHT">
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label fx:id="nameCounter" text="0/20"/>
-            </HBox>
-
+            <TextField fx:id="nameField" onAction="#handleSave" onKeyPressed="#handleNameKey"/>
+            <Label fx:id="nameCounter" text="0/20"/>
             <Label text="Role:"/>
-
-            <ComboBox fx:id="typeCombo"
-                      maxWidth="Infinity"
-                      promptText="Pilih role"/>
-
+            <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
             <Label text="Level:"/>
-
-            <Spinner fx:id="levelSpinner"
-                     editable="true"
-                     maxWidth="Infinity"/>
-
-            <Label fx:id="messageLabel"
-                   text=" "
-                   wrapText="true"/>
-
+            <Spinner fx:id="levelSpinner" maxWidth="Infinity"/>
             <HBox spacing="8">
-                <Button fx:id="saveButton"
-                        text="Simpan"
-                        onAction="#handleSave"
-                        maxWidth="Infinity"
-                        HBox.hgrow="ALWAYS"/>
-
-                <Button fx:id="resetButton"
-                        text="Reset"
-                        onAction="#handleReset"
-                        maxWidth="Infinity"
-                        HBox.hgrow="ALWAYS"/>
+                <Button fx:id="saveButton" text="Simpan" onAction="#handleSave" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="resetButton" text="Reset" onAction="#handleReset" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
             </HBox>
-
-            <Button fx:id="deleteButton"
-                    text="Hapus Karakter"
-                    onAction="#handleDelete"
-                    maxWidth="Infinity"
-                    disable="true"/>
+            <Button fx:id="deleteButton" text="Hapus Karakter" onAction="#handleDelete" disable="true" maxWidth="Infinity"/>
+            <Label fx:id="messageLabel" text=" " wrapText="true"/>
         </VBox>
     </left>
 
-    <!-- DAFTAR KARAKTER DAN FILTER -->
     <center>
-        <VBox spacing="10">
-            <padding>
-                <Insets top="12" right="12" bottom="12" left="12"/>
-            </padding>
-
-            <HBox alignment="CENTER_LEFT" spacing="10">
-                <Label text="Filter Role:"
-                       style="-fx-font-weight: bold;"/>
-
-                <ComboBox fx:id="filterCombo"
-                          promptText="Semua Role"
-                          onAction="#handleFilter"
-                          prefWidth="180"/>
-
-                <Region HBox.hgrow="ALWAYS"/>
-
-                <Label text="Daftar Karakter"/>
+        <VBox spacing="8">
+            <padding><Insets top="12" right="18" bottom="12" left="10"/></padding>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Filter Role:"/>
+                <ComboBox fx:id="filterCombo" onAction="#handleFilter"/>
+                <Label text="Daftar Karakter" HBox.hgrow="ALWAYS"/>
             </HBox>
-
-            <ScrollPane fitToWidth="true"
-                        VBox.vgrow="ALWAYS">
-                <content>
-                    <VBox fx:id="cardsBox" spacing="8">
-                        <padding>
-                            <Insets top="8" right="8" bottom="8" left="8"/>
-                        </padding>
-                    </VBox>
-                </content>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox fx:id="cardsBox" spacing="8">
+                    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+                </VBox>
             </ScrollPane>
         </VBox>
     </center>
 
-    <!-- STATUS -->
     <bottom>
-        <HBox alignment="CENTER_LEFT"
-              style="-fx-background-color: #dfe6e9;">
-            <padding>
-                <Insets top="8" right="16" bottom="8" left="16"/>
-            </padding>
-
-            <Label fx:id="statusLabel"
-                   text="Siap digunakan"/>
+        <HBox spacing="8">
+            <padding><Insets top="8" right="18" bottom="10" left="18"/></padding>
+            <Label fx:id="statusLabel" text="Total: 0 karakter | Rata-rata Lv: 0.0 | Siap"/>
         </HBox>
     </bottom>
-
 </BorderPane>
