@@ -13,29 +13,34 @@ import javafx.stage.Stage;
 
 public class CharacterManagerApp extends Application {
 
+    private static final String APP_TITLE = "Character Manager v0.8 (TP19)";
+    private static final String FXML_PATH =
+            "/com/unpri/charactermanager/view/CharacterView.fxml";
+
     @Override
     public void start(Stage stage) throws IOException {
-        // 1. Siapkan MODEL dengan data awal (sama seperti Main.java di v0.6)
+        CharacterManager manager = createInitialManager();
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(FXML_PATH));
+        Parent root = loader.load();
+
+        CharacterController controller = loader.getController();
+        controller.setManager(manager);
+
+        Scene scene = new Scene(root);
+        stage.setTitle(APP_TITLE);
+        stage.setScene(scene);
+        stage.setMinWidth(760);
+        stage.setMinHeight(520);
+        stage.show();
+    }
+
+    private CharacterManager createInitialManager() {
         CharacterManager manager = new CharacterManager();
         manager.addCharacter(new Character("Arjuna", CharacterType.WARRIOR, 5));
         manager.addCharacter(new Character("Merlin", CharacterType.MAGE, 3));
         manager.addCharacter(new Character("Athena", CharacterType.ARCHER, 4));
-
-        // 2. Muat VIEW dari FXML (jalur dihitung dari akar classpath)
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(
-                "/com/unpri/charactermanager/view/CharacterView.fxml"));
-        Parent root = loader.load();                          // membangun node + membuat controller
-
-        // 3. Hubungkan CONTROLLER dengan MODEL
-        CharacterController controller = loader.getController();
-        controller.setManager(manager);
-
-        // 4. Tampilkan
-        stage.setTitle("Character Manager v0.7");
-        stage.setScene(new Scene(root));
-        stage.setMinWidth(640);
-        stage.setMinHeight(400);
-        stage.show();
+        return manager;
     }
 
     public static void main(String[] args) {
