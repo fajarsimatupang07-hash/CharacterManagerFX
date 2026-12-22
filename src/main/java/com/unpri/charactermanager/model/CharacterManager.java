@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
